@@ -12,41 +12,67 @@ const StyledCard = styled(Card)`
     width: 240px;
     margin: 8px;
     box-shadow: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    &:hover {
+        box-shadow: 0 1px 2px 0 rgb(60 64 67 / 30%), 0 2px 6px 2px rgb(60 64 67 / 15%);
+    }
+`
+
+const ActionIcon = styled('div')`
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    &:hover {
+        background-color: rgba(0, 0, 0, 0.04);
+    }
 `
 
 const Note = ({ note }) => {
 
-    const { notes, setNotes, setAcrchiveNotes, setDeleteNotes } = useContext(DataContext);
+    const { notes, setNotes, setArchiveNotes, setDeleteNotes } = useContext(DataContext);
 
-    const archiveNote = (note) => {
-        const updatedNotes = notes.filter(data => data.id !== note.id);
+    const archiveNote = (noteToArchive) => {
+        const updatedNotes = notes.filter(data => data.id !== noteToArchive.id);
         setNotes(updatedNotes);
-        setAcrchiveNotes(prevArr => [note, ...prevArr]);
+        setArchiveNotes(prevArr => [noteToArchive, ...prevArr]);
     }
 
-    const deleteNote = (note) => {
-        const updatedNotes = notes.filter(data => data.id !== note.id);
+    const deleteNote = (noteToDelete) => {
+        const updatedNotes = notes.filter(data => data.id !== noteToDelete.id);
         setNotes(updatedNotes);
-        setDeleteNotes(prevArr => [note, ...prevArr]);
+        setDeleteNotes(prevArr => [noteToDelete, ...prevArr]);
     }
 
     return (
         <StyledCard>
-                <CardContent>
-                    <Typography>{note.heading}</Typography>
-                    <Typography>{note.text}</Typography>
-                </CardContent>
-                <CardActions>
-                    <Archive 
-                        fontSize="small" 
-                        style={{ marginLeft: 'auto' }} 
-                        onClick={() => archiveNote(note)}
-                    />
-                    <Delete 
+            <CardContent>
+                <Typography variant="h6" style={{ fontSize: '16px', fontWeight: 500, marginBottom: '8px' }}>
+                    {note.heading}
+                </Typography>
+                <Typography variant="body2" style={{ color: '#5f6368', lineHeight: 1.4 }}>
+                    {note.text}
+                </Typography>
+            </CardContent>
+            <CardActions style={{ justifyContent: 'flex-end', padding: '8px' }}>
+                <ActionIcon>
+                    <Archive
                         fontSize="small"
-                        onClick={() => deleteNote(note)}
+                        style={{ color: '#5f6368' }}
+                        onClick={() => archiveNote(note)}
+                        titleAccess="Archive"
                     />
-                </CardActions>
+                </ActionIcon>
+                <ActionIcon>
+                    <Delete
+                        fontSize="small"
+                        style={{ color: '#5f6368' }}
+                        onClick={() => deleteNote(note)}
+                        titleAccess="Delete"
+                    />
+                </ActionIcon>
+            </CardActions>
         </StyledCard>
     )
 }
